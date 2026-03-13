@@ -26,7 +26,7 @@ const jwt = require("jsonwebtoken");
 const bcrypt = require("bcryptjs");
 const Admin = require("./models/Admin");
 
-aapp.use(
+app.use(
   cors({
     origin: ["https://anvatcochau.netlify.app", "http://localhost:5173"],
     methods: ["GET", "POST", "PUT", "DELETE"],
