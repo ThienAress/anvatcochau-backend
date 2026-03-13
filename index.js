@@ -26,7 +26,13 @@ const jwt = require("jsonwebtoken");
 const bcrypt = require("bcryptjs");
 const Admin = require("./models/Admin");
 
-app.use(cors());
+aapp.use(
+  cors({
+    origin: ["https://anvatcochau.netlify.app", "http://localhost:5173"],
+    methods: ["GET", "POST", "PUT", "DELETE"],
+    credentials: true,
+  }),
+);
 app.use(express.json());
 app.use("/uploads", express.static("uploads"));
 
