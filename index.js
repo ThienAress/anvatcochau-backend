@@ -1,3 +1,4 @@
+require("dotenv").config();
 const express = require("express");
 const cors = require("cors");
 require("./db");
@@ -128,7 +129,7 @@ app.delete("/api/products/:id", async (req, res) => {
 // Upload
 app.post("/api/upload", upload.single("image"), (req, res) => {
   res.json({
-    imageUrl: `http://localhost:5000/uploads/${req.file.filename}`,
+    imageUrl: `${req.protocol}://${req.get("host")}/uploads/${req.file.filename}`,
   });
 });
 
@@ -148,7 +149,13 @@ app.post("/api/admin/login", async (req, res) => {
     return res.status(401).json({ message: "Wrong password" });
   }
 
-  const token = jwt.sign({ id: admin._id }, "secretkey", { expiresIn: "7d" });
+  const token = jwt.sign(
+    { id: admin._id, role: "admin" },
+    process.env.JWT_SECRET,
+    {
+      expiresIn: "7d",
+    },
+  );
 
   res.json({ token });
 });
